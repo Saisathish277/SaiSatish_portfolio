@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects - Suddula Sai Satish</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      color: #f5f7ff;
+      background: linear-gradient(135deg, #1d0b3f, #0c254a, #003b4d, #1b0f3b);
+      background-size: 400% 400%;
+      animation: gradientMove 16s ease infinite;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(6, 6, 38, 0.65);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: #00e6ff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: 0.25s;
+    }
+
+    .nav-links a:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 15px rgba(0,255,255,0.5);
+    }
+
+    .nav-links a.active {
+      box-shadow: 0 0 15px rgba(0,255,255,0.7);
+      border-color: rgba(0,255,255,0.8);
+    }
+
+    /* TITLES */
+    .page-header {
+      padding: 2.5rem 0 1rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      position: relative;
+      display: inline-block;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 50%;
+      height: 3px;
+      background: linear-gradient(90deg,#00e6ff,#ff00ff);
+      border-radius: 5px;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      max-width: 600px;
+    }
+
+    /* PROJECT GRID */
+    .projects-section {
+      padding-bottom: 3rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.6rem;
+      margin-top: 1.8rem;
+    }
+
+    @media(min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      padding: 1.5rem 1.6rem;
+      border-radius: 1.3rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .card .small-label {
+      font-size: 0.8rem;
+      opacity: 0.75;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .tech-tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(2,12,39,0.9);
+      border: 1px solid rgba(0,255,255,0.6);
+      box-shadow: 0 0 8px rgba(0,255,255,0.4);
+    }
+
+    .card-links {
+      margin-top: 0.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .badge-link {
+      font-size: 0.8rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0,255,255,0.7);
+      background: rgba(5,9,48,0.9);
+      box-shadow: 0 0 10px rgba(0,255,255,0.6);
+      transition: 0.25s;
+    }
+
+    .badge-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 16px rgba(0,255,255,0.9);
+    }
+
+    footer {
+      text-align:center;
+      padding:1.5rem 0;
+      opacity:0.7;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">My<span>Portfolio</span></div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="ss.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="p.html" class="active">Projects</a></li>
+        <li><a href="c.html">Certificates</a></li>
+        <li><a href="co.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <h1 class="section-title">My Projects</h1>
+    <p class="section-subtitle">
+      A collection of data and analytics projects I’ve worked on using SQL, Excel and Power BI.
+      Each project helped me practice real-time problem solving with data.
+    </p>
+  </section>
+
+  <!-- PROJECT CARDS -->
+  <section class="projects-section">
+    <div class="grid grid-2">
+
+      <!-- Project 1 -->
+      <article class="card">
+        <span class="small-label">PROJECT 01</span>
+        <h3>Student Result Management System</h3>
+        <p>
+          Designed a SQL-based system to store, update and track student marks, grades and performance.  
+          Focused on clean table design, relationships and query performance.
+        </p>
+        <div class="tech-tags">
+          <span class="tech-tag">MySQL</span>
+          <span class="tech-tag">Joins & Aggregations</span>
+          <span class="tech-tag">Data Modelling</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Saisathish277" target="_blank" class="badge-link">View on GitHub</a>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="card">
+        <span class="small-label">PROJECT 02</span>
+        <h3>Sales Performance Dashboard</h3>
+        <p>
+          Built an interactive Power BI dashboard to track sales, revenue and top-performing products.  
+          Used DAX measures and slicers to analyse trends across time and regions.
+        </p>
+        <div class="tech-tags">
+          <span class="tech-tag">Power BI</span>
+          <span class="tech-tag">DAX</span>
+          <span class="tech-tag">Sales KPIs</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Saisathish277" target="_blank" class="badge-link">GitHub Profile</a>
+          <a href="https://github.com/Saisathish277/Sales-performance-Dashboard" target="_blank" class="badge-link">Dashboard Repo</a>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="card">
+        <span class="small-label">PROJECT 03</span>
+        <h3>HR Analytics Dashboard</h3>
+        <p>
+          Analysed employee data to understand attrition, performance and employee distribution.  
+          Helped identify which departments and age groups had higher attrition risk.
+        </p>
+        <div class="tech-tags">
+          <span class="tech-tag">Power BI</span>
+          <span class="tech-tag">Excel</span>
+          <span class="tech-tag">HR Analytics</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Saisathish277" target="_blank" class="badge-link">View on GitHub</a>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="card">
+        <span class="small-label">PROJECT 04</span>
+        <h3>Ola Ride Data Analysis</h3>
+        <p>
+          End-to-end project where I cleaned ride data using SQL and then built a Power BI report.  
+          Explored ride patterns, peak hours, revenue and customer behaviour.
+        </p>
+        <div class="tech-tags">
+          <span class="tech-tag">SQL</span>
+          <span class="tech-tag">Power BI</span>
+          <span class="tech-tag">Data Cleaning</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Saisathish277" target="_blank" class="badge-link">View on GitHub</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2025 SAI SATISH. All rights reserved.
+</footer>
+
+</body>
+</html>

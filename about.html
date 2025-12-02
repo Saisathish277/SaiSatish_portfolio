@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About - Suddula Sai Satish</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      color: #f5f7ff;
+      background: linear-gradient(135deg, #1d0b3f, #0c254a, #003b4d, #1b0f3b);
+      background-size: 400% 400%;
+      animation: gradientMove 16s ease infinite;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(6, 6, 38, 0.65);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: #00e6ff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: 0.25s;
+    }
+
+    .nav-links a:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 15px rgba(0,255,255,0.5);
+    }
+
+    .nav-links a.active {
+      box-shadow: 0 0 15px rgba(0,255,255,0.7);
+      border-color: rgba(0,255,255,0.8);
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 50%;
+      height: 3px;
+      background: linear-gradient(90deg,#00e6ff,#ff00ff);
+      border-radius: 5px;
+    }
+
+    /* ABOUT LAYOUT (LANDSCAPE) */
+    .about-wrapper {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      padding: 2.5rem 0 3rem;
+    }
+
+    @media(max-width: 768px) {
+      .about-wrapper {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .about-details {
+        align-items: center;
+      }
+
+      .info-list {
+        align-items: center;
+      }
+    }
+
+    .about-text p {
+      margin-bottom: 1rem;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    .highlight {
+      color: #00e6ff;
+      font-weight: 500;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0,255,255,0.6);
+      background: rgba(2,12,39,0.9);
+      box-shadow: 0 0 8px rgba(0,255,255,0.4);
+    }
+
+    .about-details {
+      background: rgba(255,255,255,0.05);
+      border-radius: 1.3rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 1.6rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .info-list span.label {
+      opacity: 0.7;
+      margin-right: 0.3rem;
+    }
+
+    /* PROFILE SMALL (unused now, but ok to keep if needed later) */
+    .profile-small-wrapper {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      padding: 5px;
+      background: conic-gradient(from 180deg, #00e6ff, #ff00ff, #ffde59, #00e6ff);
+      animation: rotateRing 8s linear infinite;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom: 0.8rem;
+    }
+
+    .profile-small-inner {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 50%;
+    }
+
+    .profile-small-pic {
+      width: 105%;
+      height: 105%;
+      object-fit: cover;
+      animation: floatPic 3.5s ease-in-out infinite;
+    }
+
+    @keyframes rotateRing {
+      0% { transform:rotate(0deg); }
+      100% { transform:rotate(360deg); }
+    }
+
+    @keyframes floatPic {
+      0%,100% { transform: translateY(4px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-bottom: 1rem;
+    }
+
+    #contact {
+      margin-top: 1.5rem;
+      text-align: left;
+    }
+
+    #contact p {
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    @media(max-width:768px) {
+      #contact {
+        text-align: center;
+      }
+    }
+
+    footer {
+      text-align:center;
+      padding:1.5rem 0;
+      opacity:0.7;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">My<span>Portfolio</span></div>
+    <nav>
+      <ul class="nav-links">
+        <!-- Home → main portfolio -->
+        <li><a href="ss.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="p.html">Projects</a></li>
+        <li><a href="c.html">Certificates</a></li>
+        <li><a href="co.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section>
+    <h1 class="section-title">About Me</h1>
+    <p class="section-subtitle">Know more about my background, skills and what I love working on.</p>
+
+    <div class="about-wrapper">
+
+      <!-- LEFT SIDE: TEXT -->
+      <div class="about-text">
+        <p>
+          Hello! I'm <span class="highlight">Suddula Sai Satish</span>, an 
+          <span class="highlight">Electrical and Electronics Engineering (EEE)</span> graduate 
+          who moved into the world of <span class="highlight">Data Analytics</span>.
+        </p>
+
+        <p>
+          I enjoy working with data, cleaning it, analysing it and turning it into 
+          clear visuals using tools like <span class="highlight">SQL, Excel and Power BI</span>.  
+          I like building dashboards that are simple, meaningful and easy to understand.
+        </p>
+
+        <p>
+          I’m always improving my skills by doing real-time projects such as 
+          <span class="highlight">Sales dashboards, HR analytics, and Ola ride analysis</span>.  
+          My goal is to become a strong <span class="highlight">Business/Data Analyst</span> who can help 
+          companies make better decisions using data.
+        </p>
+
+        <p>
+          Right now, I'm focusing on:
+        </p>
+        <div class="tag-row">
+          <div class="tag">Advanced SQL</div>
+          <div class="tag">Power BI Dashboards</div>
+          <div class="tag">Excel Analytics</div>
+          <div class="tag">Problem Solving</div>
+          <div class="tag">Visualization Skills</div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: DETAILS CARD -->
+      <aside class="about-details">
+        <!-- CIRCLE PROFILE REMOVED, JUST TEXT NOW -->
+        <div style="display:flex; flex-direction:column; align-items:flex-start;">
+          <h2 style="margin-bottom:0.3rem;">Suddula Sai Satish</h2>
+          <p style="opacity:0.8; font-size:0.95rem;">Aspiring Data Analyst | EEE Graduate</p>
+        </div>
+
+        <div class="info-list">
+          <div><span class="label">Degree:</span> B.Tech in Electrical and Electronics Engineering</div>
+          <div><span class="label">Interest:</span> Data Analytics, Dashboards, SQL Projects</div>
+          <div><span class="label">Tools:</span> SQL, Power BI, MS Excel, Basic Python</div>
+          <div><span class="label">Location:</span> India</div>
+          <div><span class="label">Looking for:</span> Data Analyst / Reporting Analyst roles</div>
+        </div>
+
+        <div id="contact">
+          <p><span class="label">Email:</span> <a href="mailto:suddulasaisatish@gmail.com">suddulasaisatish@gmail.com</a></p>
+          <p><span class="label">Phone:</span> <a href="tel:+917842258534">+91 78422 58534</a></p>
+          <p><span class="label">GitHub:</span> <a href="https://github.com/Saisathish277" target="_blank">github.com/Saisathish277</a></p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2025 SAI SATISH. All rights reserved.
+</footer>
+
+</body>
+</html>
